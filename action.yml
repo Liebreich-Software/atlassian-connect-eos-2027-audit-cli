@@ -1,0 +1,46 @@
+name: "Atlassian Connect EOS 2027 Audit Gate"
+description: "Zero-egress scanner for atlassian-connect.json (2027-01-31 EOS), external egress domains, high scopes & Forge manifest.yml."
+author: "Liebreich Software"
+branding:
+  icon: "alert-triangle"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Directory to scan for atlassian-connect.json descriptors and Forge manifest.yml files."
+    required: false
+    default: "."
+  fail-on:
+    description: "Exit non-zero condition: 'none' (advisory, default), 'connect-eos', 'external-egress', 'high-scope', or 'any'."
+    required: false
+    default: "none"
+  sarif-path:
+    description: "Output path for SARIF 2.1.0 report (GitHub Code Scanning compatible). Empty disables."
+    required: false
+    default: "connect-eos-report.sarif"
+  report-path:
+    description: "Output path for deterministic JSON report. Empty disables."
+    required: false
+    default: "connect-eos-report.json"
+
+outputs:
+  status:
+    description: "Overall status: 'green', 'advisory', or 'action_required'."
+  connect_descriptors:
+    description: "Number of legacy Atlassian Connect descriptors found."
+  forge_manifests:
+    description: "Number of Atlassian Forge manifest.yml files found."
+  external_egress_findings:
+    description: "Count of external egress / missing data-residency findings."
+  high_privilege_scopes:
+    description: "Count of high-privilege Connect scopes (ADMIN, ACT_AS_USER, DELETE, WRITE)."
+  days_until_eos:
+    description: "Calendar days remaining until 2027-01-31T23:59:59Z Atlassian Connect EOS."
+  sarif_path:
+    description: "Generated SARIF 2.1.0 path (empty if disabled)."
+  report_path:
+    description: "Generated JSON report path (empty if disabled)."
+
+runs:
+  using: "node20"
+  main: "src/action.js"

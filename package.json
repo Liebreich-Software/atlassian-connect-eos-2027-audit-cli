@@ -1,0 +1,39 @@
+{
+  "name": "atlassian-connect-eos-2027-audit-cli",
+  "version": "1.0.0",
+  "description": "Zero-dependency, zero-egress Node CLI & GitHub Action auditing atlassian-connect.json and Forge manifest.yml for the 2027-01-31 Atlassian Connect End-of-Support deadline, external egress, and high-privilege scopes.",
+  "main": "src/action.js",
+  "bin": {
+    "connect-eos-audit": "./bin/connect-eos-audit.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "check": "node --check src/scanner.js && node --check src/action.js && node --check bin/connect-eos-audit.js",
+    "test": "node --test --test-reporter=spec tests/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Liebreich-Software/atlassian-connect-eos-2027-audit-cli.git"
+  },
+  "homepage": "https://liebreichsoftware.com/tools/atlassian/connect-eos-scanner/",
+  "bugs": {
+    "url": "https://github.com/Liebreich-Software/atlassian-connect-eos-2027-audit-cli/issues",
+    "email": "support@liebreichsoftware.com"
+  },
+  "keywords": [
+    "atlassian-connect",
+    "atlassian-forge",
+    "connect-eos",
+    "jira-cloud",
+    "confluence-cloud",
+    "zero-egress",
+    "sarif",
+    "github-action"
+  ],
+  "author": "Liebreich Software",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

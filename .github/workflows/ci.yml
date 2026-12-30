@@ -1,0 +1,53 @@
+name: CI — Tests & Self-Dogfood
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm run check
+      - run: npm test
+
+  dogfood-forge-green:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: forge
+        uses: ./
+        with:
+          path: fixtures/forge-zero-egress
+          fail-on: any
+          sarif-path: /tmp/forge.sarif
+          report-path: /tmp/forge.json
+      - run: |
+          test "${{ steps.forge.outputs.status }}" = "green"
+          test "${{ steps.forge.outputs.connect_descriptors }}" = "0"
+          test "${{ steps.forge.outputs.forge_manifests }}" = "1"
+
+  dogfood-legacy-connect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: legacy
+        uses: ./
+        with:
+          path: fixtures/legacy-connect
+          fail-on: none
+          sarif-path: /tmp/legacy.sarif
+          report-path: /tmp/legacy.json
+      - run: |
+          test "${{ steps.legacy.outputs.status }}" = "action_required"
+          test "${{ steps.legacy.outputs.connect_descriptors }}" = "1"
+          test "${{ steps.legacy.outputs.external_egress_findings }}" = "1"
+          test "${{ steps.legacy.outputs.high_privilege_scopes }}" = "3"

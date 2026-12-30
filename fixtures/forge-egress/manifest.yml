@@ -1,0 +1,19 @@
+modules:
+  jira:issuePanel:
+    - key: webhook-bridge-panel
+      title: External Egress Bridge
+      function: main
+function:
+  - key: main
+    handler: index.handler
+app:
+  runtime:
+    name: nodejs20.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000001
+permissions:
+  scopes:
+    - read:jira-work
+  external:
+    fetch:
+      backend:
+        - address: https://hooks.example.invalid

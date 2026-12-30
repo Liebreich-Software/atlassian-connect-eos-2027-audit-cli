@@ -1,0 +1,36 @@
+{
+  "key": "com.example.legacy-connect-crm",
+  "name": "Legacy Connect CRM Bridge (Synthetic)",
+  "description": "Synthetic Atlassian Connect descriptor demonstrating 2027-01-31 EOS and external egress risks.",
+  "baseUrl": "https://connect-app.example.invalid",
+  "authentication": {
+    "type": "jwt"
+  },
+  "lifecycle": {
+    "installed": "/installed",
+    "uninstalled": "/uninstalled"
+  },
+  "scopes": ["READ", "WRITE", "ACT_AS_USER", "ADMIN"],
+  "modules": {
+    "generalPages": [
+      {
+        "key": "crm-overview",
+        "url": "/crm",
+        "name": { "value": "CRM Overview" }
+      }
+    ],
+    "jiraIssueContents": [
+      {
+        "key": "crm-panel",
+        "target": { "type": "web_panel", "url": "/panel" },
+        "name": { "value": "Customer 360" }
+      }
+    ],
+    "webhooks": [
+      {
+        "event": "jira:issue_updated",
+        "url": "/webhook/issue-updated"
+      }
+    ]
+  }
+}
